@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LensRent | Camera Equipment Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">📷 LensRent</div>
+
+    <p class="menu-title">MAIN MENU</p>
+    <a href="#dashboard" class="menu active">▦ Dashboard</a>
+    <a href="#equipment" class="menu">📸 Equipment</a>
+    <a href="#addEquipment" class="menu">＋ Add Equipment</a>
+
+    <div class="sidebar-bottom">
+        <h3>LensRent</h3>
+        <p>Camera Rental Management</p>
+    </div>
+</div>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Camera Equipment Dashboard</h2>
+            <p>Manage your camera rental inventory</p>
+        </div>
+        <div class="admin">👤 Admin</div>
+    </header>
+
+    <section id="dashboard">
+        <div class="welcome">
+            <div>
+                <h1>Welcome to LensRent</h1>
+                <p>Manage your camera equipment and rental inventory in one place.</p>
+            </div>
+            <div class="camera-icon">📷</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span>Total Equipment</span>
+                <h2 id="totalEquipment">0</h2>
+                <p>Registered equipment</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Available Stock</span>
+                <h2 id="availableStock">0</h2>
+                <p>Units available</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Unavailable</span>
+                <h2 id="unavailableStock">0</h2>
+                <p>Unavailable equipment</p>
+            </div>
+
+            <div class="stat-card">
+                <span>Rental Price</span>
+                <h2 id="averagePrice">₹0</h2>
+                <p>Average per day</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="addEquipment">
+        <div class="section-heading">
+            <div>
+                <h2 id="formHeading">Add New Equipment</h2>
+                <p>Enter the camera equipment details below.</p>
+            </div>
+        </div>
+
+        <form id="equipmentForm">
+            <input type="hidden" id="equipmentId">
+
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Equipment Name</label>
+                    <input type="text" id="equipmentName"
+                           placeholder="Enter equipment name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Brand</label>
+                    <input type="text" id="brand"
+                           placeholder="Enter brand" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Model Number</label>
+                    <input type="text" id="modelNumber"
+                           placeholder="Enter model number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Equipment Type</label>
+                    <select id="equipmentType" required>
+                        <option value="">Select equipment type</option>
+                        <option>DSLR Camera</option>
+                        <option>Mirrorless Camera</option>
+                        <option>Lens</option>
+                        <option>Tripod</option>
+                        <option>Flash</option>
+                        <option>Video Camera</option>
+                        <option>Lighting Equipment</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Rental Price Per Day (₹)</label>
+                    <input type="number" id="rentalPricePerDay"
+                           placeholder="Enter rental price" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Security Deposit (₹)</label>
+                    <input type="number" id="securityDeposit"
+                           placeholder="Enter security deposit" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Stock Quantity</label>
+                    <input type="number" id="stockQuantity"
+                           placeholder="Enter stock quantity" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Equipment Status</label>
+                    <select id="equipmentStatus" required>
+                        <option value="">Select status</option>
+                        <option value="Available">Available</option>
+                        <option value="Unavailable">Unavailable</option>
+                        <option value="Maintenance">Maintenance</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-buttons">
+                <button type="submit" class="primary-btn" id="submitBtn">
+                    ＋ Add Equipment
+                </button>
+                <button type="button" class="cancel-btn"
+                        id="cancelBtn" onclick="resetForm()">
+                    Clear
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <section class="table-section" id="equipment">
+        <div class="section-heading">
+            <div>
+                <h2>Equipment Inventory</h2>
+                <p>View and manage all registered equipment.</p>
+            </div>
+            <button class="refresh-btn" onclick="loadEquipment()">
+                ↻ Refresh
+            </button>
+        </div>
+
+        <div class="table-controls">
+            <input type="text" id="searchInput"
+                   placeholder="🔍 Search by name, brand or model...">
+
+            <select id="statusFilter">
+                <option value="">All Status</option>
+                <option value="Available">Available</option>
+                <option value="Unavailable">Unavailable</option>
+                <option value="Maintenance">Maintenance</option>
+            </select>
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Equipment</th>
+                        <th>Brand / Model</th>
+                        <th>Type</th>
+                        <th>Price / Day</th>
+                        <th>Deposit</th>
+                        <th>Stock</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="equipmentTable">
+                    <tr>
+                        <td colspan="9" class="empty">
+                            Loading equipment...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        © 2026 LensRent | Camera Equipment Rental Management System
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
